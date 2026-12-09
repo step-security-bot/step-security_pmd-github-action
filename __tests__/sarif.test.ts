@@ -222,7 +222,10 @@ describe('pmd-github-action-sarif', function () {
     const report = sarif.loadReport(
       path.join(__dirname, 'data', 'pmd-report.sarif')
     )
-    report!.runs[0].results = undefined
+    if (!report) {
+      throw new Error('no report')
+    }
+    report.runs[0].results = undefined
 
     const reportPath = path.join(tempPath, 'pmd-report.sarif')
     fs.writeFileSync(reportPath, JSON.stringify(report))

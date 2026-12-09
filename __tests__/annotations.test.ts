@@ -154,7 +154,11 @@ AvoidProductionDebugLogs (Priority: 5, Ruleset: My Default)
     if (!report) {
       throw new Error('no report')
     }
-    report.runs[0].results![0].ruleIndex = undefined
+    const result = report.runs[0].results?.[0]
+    if (!result) {
+      throw new Error('no result')
+    }
+    result.ruleIndex = undefined
 
     annotations.processSarifReport(report)
 
@@ -202,7 +206,11 @@ AvoidProductionDebugLogs (Priority: 5, Ruleset: My Default)
     if (!report) {
       throw new Error('no report')
     }
-    report.runs[0].results![0].locations = undefined
+    const result = report.runs[0].results?.[0]
+    if (!result) {
+      throw new Error('no result')
+    }
+    result.locations = undefined
 
     annotations.processSarifReport(report)
 
