@@ -74,11 +74,11 @@
     "@actions/github": "^6.0.0",
     "@actions/tool-cache": "^2.0.1",
     "@octokit/rest": "^20.1.0",
-    "@types/sarif": "^2.1.7",
     "axios": "^1.22.0",
     "semver": "^7.6.2"
   },
   "devDependencies": {
+    "@types/sarif": "^2.1.7",
     "@actions/io": "^1.1.3",
     "@types/jest": "^29.5.8",
     "@types/node": "^20.12.4",
