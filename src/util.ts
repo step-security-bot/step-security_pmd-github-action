@@ -50,6 +50,9 @@ async function downloadPmdUrl(
   downloadUrl: string
 ): Promise<PmdInfo> {
   const pmdVersion = version
+  core.warning(
+    `Using custom downloadUrl=${downloadUrl}. The PMD distribution is not verified, only use URLs from sources you trust.`
+  )
   const pathToZipDistribution = await tc.downloadTool(downloadUrl)
   const pmdExtractedFolder = await tc.extractZip(pathToZipDistribution)
   core.info(
